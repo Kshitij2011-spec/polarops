@@ -1,8 +1,28 @@
+<div align="center">
+
 # PolarOps — Antarctic Operational Digital Twin
 
-> Operational digital twin and decision-support platform for remote management of Indian Antarctic Research Stations (Bharati & Maitri), developed for the National Centre for Polar and Ocean Research (NCPOR), Ministry of Earth Sciences, Government of India.
+**Understand station health, trace dependency failures, and compare disruption scenarios before an operator decides.**
 
----
+![API: 39 endpoints](https://img.shields.io/badge/API-39%20endpoints-2563eb?style=flat-square&logo=fastapi&logoColor=white) ![Backend: PostgreSQL](https://img.shields.io/badge/Backend-PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white) ![Frontend: React](https://img.shields.io/badge/Frontend-React-087ea4?style=flat-square&logo=react&logoColor=white) ![Tests: 95 pytest + 39 E2E specs (documented)](https://img.shields.io/badge/Tests-95%20pytest%20%2B%2039%20E2E%20specs%20(documented)-238636?style=flat-square)
+
+[Live demo](https://polarops-two.vercel.app/) · [API documentation](https://polarops-api.onrender.com/docs) · [Screenshots](#screenshots) · [Architecture](#system-architecture--data-flow) · [Local development](#local-development)
+
+</div>
+
+> [!NOTE]
+> Smart India Hackathon academic prototype addressing an Antarctic operations problem. Not an official NCPOR deployment; it uses documented demonstration and scenario data. It does not control real station equipment.
+
+[![PolarOps Command Center](docs/screenshots/command-center.png)](https://polarops-two.vercel.app/)
+
+## At a glance
+
+| Engineering area | Implementation |
+|---|---|
+| Dependency reasoning | Breadth-first graph traversal to trace cascading system failures |
+| Scenario analysis | Compare baseline and simulated resource/risk outcomes |
+| Resilience | Priority-tagged store-and-forward communication workflow |
+| Evidence | Documented pytest, Playwright and GitHub Actions verification |
 
 ## Live Deployments
 
@@ -17,7 +37,7 @@
 
 Operating research stations in Antarctica requires continuous decision-making in extreme conditions (-40°C temperatures, blizzards exceeding 100 knots, satellite blackouts, and month-long logistics resupply lead times). Physical equipment failures—such as primary generator degradation—cascading through life-support heating and snowmelt potable water systems present existential risks to station crews.
 
-**PolarOps** serves as a mission-critical digital twin and operational decision-support layer. It continuously aggregates multi-domain station telemetry, evaluates cascading failure blast radiuses using deterministic breadth-first search (BFS) graph traversals, models fuel autonomy and energy balances, simulates cross-domain what-if disruption scenarios, and guarantees operational continuity during satellite outages.
+**PolarOps** is a prototype digital twin and operational decision-support layer. It continuously aggregates multi-domain station telemetry, evaluates cascading failure blast radiuses using deterministic breadth-first search (BFS) graph traversals, models fuel autonomy and energy balances, simulates cross-domain what-if disruption scenarios, and models operational continuity during simulated satellite outages.
 
 Physical equipment actuation always requires authenticated on-station human authorization. PolarOps informs and empowers human operators—it does not replace local agency.
 
